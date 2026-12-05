@@ -1,8 +1,8 @@
-# 🏦 Banking Loan Default & Risk Analysis
+# Banking Loan Default & Risk Analysis
 
 **Which borrower and loan factors are linked to default? A credit risk analysis of $32.5B+ in loan exposure across 255K+ borrowers, built with SQL Server, Power BI and DAX.**
 
-🔗 [Download Interactive .pbix File](https://github.com/SahilBhowad/banking-loan-default-risk-analytics/blob/main/Banking%20Loan%20Default%20%26%20Risk%20Analysis.pbix) | 📄 [SQL Queries](https://github.com/SahilBhowad/banking-loan-default-risk-analytics/blob/main/loan_default_queries.sql) | 📊 4-Page Interactive Report | 🛠️ SQL + Power BI + DAX
+📊 4-Page Interactive Report | 📥 [Download Power BI File](https://github.com/SahilBhowad/banking-loan-default-risk-analytics/blob/main/Banking%20Loan%20Default%20%26%20Risk%20Analysis.pbix) | 🗄️ [View SQL Scripts](https://github.com/SahilBhowad/banking-loan-default-risk-analytics/blob/main/loan_default_queries.sql) | 🛠️ SQL + Power BI + DAX
 
 ---
 
@@ -18,7 +18,9 @@ Lenders need to know **who is likely to default, and why**, at the underwriting 
 
 ---
 
-## 💡 Key Results
+## 💡 The Story in One Minute
+
+Here is the short version before the detail.
 
 * **$32,577M** total exposure across **255K** borrowers, **11.61%** overall default rate, **13.5%** average interest rate.
 * Borrowers **without a co-signer** default at **12.87%** vs **10.36%** with one (2.51 percentage points lower).
@@ -29,6 +31,8 @@ Lenders need to know **who is likely to default, and why**, at the underwriting 
 ---
 
 ## 🛠️ Tools & Approach
+
+Here is how I got from the raw data to those results.
 
 | Stage | What I did |
 |---|---|
@@ -44,6 +48,8 @@ Lenders need to know **who is likely to default, and why**, at the underwriting 
 
 ## 🔎 Findings
 
+Each finding below pairs the evidence with a recommendation.
+
 | # | Finding | Evidence | Recommendation |
 |---|---|---|---|
 | 1 | Co-signers are linked to lower default | 12.87% without vs 10.36% with a co-signer. The gap holds in every employment type (Unemployed 15.06% to 12.05%) | Weight co-signer status in underwriting |
@@ -56,13 +62,13 @@ Lenders need to know **who is likely to default, and why**, at the underwriting 
 
 **Main recommendation:** weight **co-signer requirement and credit score tier** more heavily for borrowers under 40. Teens (22.14%) and Adults (16.69%) show the highest default rates, which makes this the clearest chance to reduce overall defaults without cutting loan volume.
 
-YoY tracking also flagged **2015 and 2018** as peak years, with default cases changing by **+2.70%** and **+1.89%** year over year, and **2014 and 2017** as dips (**-2.57%** and **-2.83%**).
+*YoY tracking also flagged **2015 and 2018** as peak years, with default cases changing by **+2.70%** and **+1.89%** year over year, and **2014 and 2017** as dips (**-2.57%** and **-2.83%**).*
 
 ---
 
-## 🗄️ SQL Analysis
+## 🗄️ SQL Highlight
 
-All queries are in [`loan_default_queries.sql`](./loan_default_queries.sql) and follow the four dashboard pages. They recreate the dashboard numbers in SQL Server.
+The same numbers were rebuilt in SQL as an independent check. All queries are in [`loan_default_queries.sql`](./loan_default_queries.sql) and follow the four dashboard pages. They recreate the dashboard numbers in SQL Server.
 
 | Page | Queries | Techniques used |
 |---|---|---|
@@ -72,6 +78,7 @@ All queries are in [`loan_default_queries.sql`](./loan_default_queries.sql) and 
 | 4. Portfolio Growth Trends | Q16-Q19: YoY change, YTD loan amount, income bracket, final risk scorecard | `LAG()`, CTEs, `UNION ALL` + `CROSS JOIN` |
 
 **Notes on the SQL**
+
 * A view (`vw_loan_segments`) holds the derived segments (credit tier, DTI bracket, interest rate bin, age group, income bracket). The bin boundaries follow the Power BI definitions.
 * Queries that only need raw columns read the `loan_default` table directly.
 * The interest rate bin `10-12` is the top bucket and includes every rate above 9%.
@@ -110,7 +117,9 @@ This measure sums loan amount from January 1 up to the latest date in the data, 
 
 ---
 
-## 📊 Power BI Dashboard
+## 📊 Dashboard Features
+
+The dashboard puts the findings in one place for the reader.
 
 | Page | Shows |
 |---|---|
@@ -120,17 +129,22 @@ This measure sums loan amount from January 1 up to the latest date in the data, 
 | 4. Portfolio Growth Trends | YoY loan amount and default change, YTD exposure, income breakdown |
 
 **Page 2: Underwriting & Credit Risk Factor Analysis**
+
 ![Underwriting](images/page2_underwriting.png)
 
 **Page 3: Demographic Profiling & Borrower Segmentation**
+
 ![Demographics](images/page3_demographics.png)
 
 **Page 4: Financial Risk & Portfolio Growth Trends**
+
 ![Growth Trends](images/page4_growth_trends.png)
 
 ---
 
 ## ⚠️ Limitations & Next Steps
+
+These findings should be read with the limits below in mind.
 
 **Limitations**
 
@@ -141,18 +155,15 @@ This measure sums loan amount from January 1 up to the latest date in the data, 
 
 ---
 
-## 🚀 How to Use
+## 🚀 How to Run
 
-**Power BI**
-1. Download the `.pbix` file from the link at the top.
-2. Open it with Power BI Desktop (free).
-3. Use the page tabs and slicers to explore the 4 pages.
-
-**SQL**
-1. Import `loan_default.csv` into SQL Server using the SSMS Import Flat File wizard (table name: `loan_default`).
-2. Open `loan_default_queries.sql` in SSMS and run it from the top. The `sp_rename` line is a one-time setup step and fails if run twice.
-3. Compare each query's output with the dashboard page named above it.
+1. **Power BI:** download the `.pbix` file from the link at the top.
+2. **Power BI:** open it with Power BI Desktop (free).
+3. **Power BI:** use the page tabs and slicers to explore the 4 pages.
+4. **SQL:** import `loan_default.csv` into SQL Server using the SSMS Import Flat File wizard (table name: `loan_default`).
+5. **SQL:** open `loan_default_queries.sql` in SSMS and run it from the top. The `sp_rename` line is a one-time setup step and fails if run twice.
+6. **SQL:** compare each query's output with the dashboard page named above it.
 
 ---
 
-**Sahil Bhowad** | Aspiring Data Analyst | Mumbai | [LinkedIn](https://www.linkedin.com/in/sahil-bhowad-7a915934a/) | [GitHub](https://github.com/SahilBhowad)
+**Sahil Bhowad** | Data Analyst | Mumbai | [LinkedIn](https://www.linkedin.com/in/sahil-bhowad-7a915934a/) | [GitHub](https://github.com/SahilBhowad)
