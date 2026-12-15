@@ -12,6 +12,8 @@ Lenders need to know **who is likely to default, and why**, at the underwriting 
 
 **Data:** 255,347 loan records, $32.5B+ total exposure. Columns include loan amount, interest rate, DTI ratio, credit score, age, income, education, employment type, marital status, dependents, co-signer status, loan purpose, loan date and a default flag.
 
+**Data source:** Loan Default Prediction Dataset (Kaggle, 255,347 loans). This is a public practice dataset, so the findings describe patterns in this data and not a real lender's book.
+
 ---
 
 ![Executive Overview](images/page1_executive_overview.png)
@@ -148,10 +150,13 @@ These findings should be read with the limits below in mind.
 
 **Limitations**
 
+* The data is a public practice dataset from Kaggle, not a real lender's portfolio, so the results show patterns in this data and should not be treated as a real bank's default experience.
 * The analysis shows patterns, not causes. A link between a factor and default does not prove the factor causes default.
 * Factors overlap (for example age and co-signer status), and the dashboard does not separate their effects.
 * Default rates are compared across groups without a statistical test, so small differences should be read carefully.
 * Segment boundaries (credit score tiers, DTI brackets, interest rate bins, age groups) are fixed cut-offs, and changing them can move the results slightly.
+
+**Next step:** build a model (for example logistic regression) that separates the effect of each factor on default.
 
 ---
 
@@ -166,4 +171,4 @@ These findings should be read with the limits below in mind.
 
 ---
 
-**Sahil Bhowad** | Data Analyst | Mumbai | [LinkedIn](https://www.linkedin.com/in/sahil-bhowad-7a915934a/) | [GitHub](https://github.com/SahilBhowad)
+**Sahil Bhowad** | Data Analyst | Credit Risk Analytics | Mumbai | [LinkedIn](https://www.linkedin.com/in/sahil-bhowad-7a915934a/) | [GitHub](https://github.com/SahilBhowad)
