@@ -56,7 +56,7 @@ SELECT
 		WHEN InterestRate <=3 THEN ' 1-3'
 		WHEN InterestRate <=6 THEN ' 4-6'
 		WHEN InterestRate <=9 THEN ' 7-9'
-	ELSE '10-12'							-- every rate above 9%
+	ELSE '10+'							-- every rate above 9%
 	END AS interest_rate_bins,
 
 	CASE 
@@ -268,8 +268,7 @@ GROUP BY interest_rate_bins
 ORDER BY interest_rate_bins
 ;
 
--- Insight : Interest rate between 1-3 has low default rate (5.14%) than interest rate between 10-12 (13.69%)
--- Higher the interest rate higher the chance of default
+-- Insight : A 1-3 interest rate has a lower default rate (5.14%) than a 10+ interest rate (13.69%)
 
 -- -------------------------------------------------------------------------
 -- Q12. Which credit score tier + DTI combinations are the riskiest?
